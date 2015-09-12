@@ -166,6 +166,7 @@ script(type='text/javascript', src='/scripts/main.js')
     merged.add(styleguide);
     return merged;
     ```
+
 ## 5. Edit `gulp/tasks/wiredep.js`  
   1. Add `wiredep:light:jade` task  
   
