@@ -131,13 +131,13 @@ script(type='text/javascript', src='/scripts/main.js')
     1. Add `templates:before` task  
       ```
       gulp.task('templates:before', false, ['templates:prepareData'], function() {
-        var src = build.isBuild() ? config.jade.srcLightBuild : config.jade.srcLight;
-        var dest = build.isBuild() ? config.jade.destLightBuild : config.jade.destLight;
+        var src = build.isBuild() ? config.jade.srcLightBuild : config.templates.srcLight;
+        var dest = build.isBuild() ? config.jade.destLightBuild : config.templates.destLight;
         
         return gulp.src(src)
           .pipe(plumber(handleError))
           .pipe(data(function() {
-          return JSON.parse(fs.readFileSync(config.jadeData.dataPath));
+          return JSON.parse(fs.readFileSync(config.templatesData.dataPath));
         }))
         .pipe(jade(config.jade.cfg))
         .pipe(gulp.dest(dest));
