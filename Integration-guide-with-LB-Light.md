@@ -130,7 +130,7 @@ script(type='text/javascript', src='/scripts/main.js')
   * Without multilanguage support
     1. Add `templates:before` task  
       ```
-      gulp.task('templates:before', false, ['templates:prepareData'], function() {
+      gulp.task('templates:before', false, ['templates:prepareData', 'useref'], function() {
         var src = build.isBuild() ? config.jade.srcLightBuild : config.templates.srcLight;
         var dest = build.isBuild() ? config.jade.destLightBuild : config.templates.destLight;
         
@@ -146,7 +146,7 @@ script(type='text/javascript', src='/scripts/main.js')
       ```
     2. Change templates task definition  
       ```
-      gulp.task('templates', 'Compile Jade templates', ['templates:before', 'useref'], function() { ... });
+      gulp.task('templates', 'Compile Jade templates', ['templates:before'], function() { ... });
       ```
   * With multilanguage support
     1. Replace `return merge(languages);` with:
